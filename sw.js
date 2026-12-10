@@ -1,4 +1,4 @@
-const CACHE_NAME = "kyote-2027-v1";
+const CACHE_NAME = "kyote-2027-v2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -20,15 +20,12 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request).then((resp) => {
-        if (resp && resp.status === 200) {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-        }
-        return resp;
-      }).catch(() => caches.match("./index.html"));
-    })
+    fetch(e.request).then((resp) => {
+      if (resp && resp.status === 200) {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+      }
+      return resp;
+    }).catch(() => caches.match(e.request).then((c) => c || caches.match("./index.html")))
   );
 });
