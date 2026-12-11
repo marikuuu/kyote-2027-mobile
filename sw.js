@@ -1,4 +1,4 @@
-const CACHE_NAME = "kyote-2027-v2";
+const CACHE_NAME = "kyote-2027-v3";
 const PRECACHE = [
   "./",
   "./index.html",
